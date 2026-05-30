@@ -1,0 +1,69 @@
+<view class="container">
+  <view class="header">
+    <view class="banner">
+      <text class="banner-title">欢迎光临</text>
+      <text class="banner-subtitle">新鲜美味，即刻送达</text>
+    </view>
+  </view>
+
+  <view wx:if="{{hotDishes.length > 0}}" class="hot-section">
+    <view class="section-title">
+      <text class="title-text">🔥 热销推荐</text>
+    </view>
+    <scroll-view scroll-x="true" class="hot-scroll">
+      <view class="hot-item" wx:for="{{hotDishes}}" wx:key="id" bindtap="goToDetail" data-id="{{item.id}}">
+        <image class="hot-image" src="{{item.image || '/images/placeholder.png'}}" mode="aspectFill"></image>
+        <view class="hot-info">
+          <text class="hot-name">{{item.name}}</text>
+          <text class="hot-price">¥{{item.price}}</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="menu-section">
+    <view class="section-title">
+      <text class="title-text">📋 菜单</text>
+    </view>
+
+    <view class="menu-content">
+      <scroll-view scroll-y="true" class="category-sidebar">
+        <view wx:for="{{categories}}" wx:key="id"
+              class="category-item {{currentCategory === index ? 'active' : ''}}"
+              bindtap="switchCategory" data-index="{{index}}">
+          <text>{{item.name}}</text>
+        </view>
+      </scroll-view>
+
+      <scroll-view scroll-y="true" class="dish-list">
+        <view wx:for="{{dishes}}" wx:key="id" class="dish-item" bindtap="goToDetail" data-id="{{item.id}}">
+          <image class="dish-image" src="{{item.image || '/images/placeholder.png'}}" mode="aspectFill"></image>
+          <view class="dish-info">
+            <view class="dish-header">
+              <text class="dish-name">{{item.name}}</text>
+              <text wx:if="{{item.is_hot}}" class="hot-tag">热</text>
+            </view>
+            <text class="dish-desc">{{item.description}}</text>
+            <view class="dish-footer">
+              <text class="dish-price">¥{{item.price}}</text>
+              <button class="add-btn" size="mini" catchtap="addToCart" data-id="{{item.id}}">+</button>
+            </view>
+          </view>
+        </view>
+        <view wx:if="{{dishes.length === 0}}" class="empty">
+          <text>暂无菜品</text>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <view wx:if="{{cartCount > 0}}" class="cart-bar" bindtap="goToCart">
+    <view class="cart-icon">
+      <text class="cart-icon-text">🛒</text>
+      <text class="cart-badge">{{cartCount}}</text>
+    </view>
+    <view class="cart-info">
+      <text>去购物车结算</text>
+    </view>
+  </view>
+</view>

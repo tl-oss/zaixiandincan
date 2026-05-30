@@ -1,0 +1,37 @@
+<view wx:if="{{dish}}" class="container">
+  <image class="dish-image" src="{{dish.image || '/images/placeholder.png'}}" mode="aspectFill"></image>
+
+  <view class="dish-info card">
+    <view class="dish-header">
+      <text class="dish-name">{{dish.name}}</text>
+      <text wx:if="{{dish.is_hot}}" class="hot-tag">热销</text>
+    </view>
+    <text class="dish-category">{{dish.category_name}}</text>
+    <text class="dish-price">¥{{dish.price}}</text>
+  </view>
+
+  <view class="dish-desc card">
+    <text class="section-title">菜品介绍</text>
+    <text class="desc-text">{{dish.description}}</text>
+  </view>
+
+  <view class="quantity-section card">
+    <text class="section-title">选择数量</text>
+    <view class="quantity-control">
+      <button class="qty-btn" bindtap="decrease">-</button>
+      <text class="qty-num">{{quantity}}</text>
+      <button class="qty-btn" bindtap="increase">+</button>
+    </view>
+  </view>
+
+  <view class="bottom-bar">
+    <view class="cart-btn" bindtap="goToCart">
+      <text class="cart-icon">🛒</text>
+      <text wx:if="{{cartCount > 0}}" class="cart-badge">{{cartCount}}</text>
+      <text class="cart-text">购物车</text>
+    </view>
+    <button class="add-cart-btn" bindtap="addToCart">
+      加入购物车 · ¥{{(dish.price * quantity).toFixed(2)}}
+    </button>
+  </view>
+</view>

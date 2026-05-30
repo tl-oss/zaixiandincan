@@ -1,0 +1,61 @@
+<view class="container">
+  <view class="card">
+    <view class="order-header">
+      <text class="order-title">订单信息</text>
+    </view>
+    <view class="order-items">
+      <view wx:for="{{cartList}}" wx:key="id" class="order-item">
+        <image class="item-image" src="{{item.dish.image || '/images/placeholder.png'}}" mode="aspectFill"></image>
+        <view class="item-info">
+          <text class="item-name">{{item.dish.name}}</text>
+          <text class="item-price">¥{{item.dish.price}} × {{item.quantity}}</text>
+        </view>
+        <text class="item-subtotal">¥{{(item.dish.price * item.quantity).toFixed(2)}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="order-header">
+      <text class="order-title">备注</text>
+    </view>
+    <textarea
+      class="remark-input"
+      placeholder="请输入备注信息（如口味、忌口等）"
+      value="{{remark}}"
+      bindinput="onRemarkInput"
+      maxlength="200"
+      auto-height
+    />
+  </view>
+
+  <view class="card">
+    <view class="price-row">
+      <text class="price-label">商品数量</text>
+      <text class="price-value">{{totalCount}} 件</text>
+    </view>
+    <view class="price-row">
+      <text class="price-label">商品金额</text>
+      <text class="price-value">¥{{totalPrice}}</text>
+    </view>
+    <view class="price-row total">
+      <text class="price-label">实付金额</text>
+      <text class="price-value text-primary">¥{{totalPrice}}</text>
+    </view>
+  </view>
+
+  <view class="bottom-bar">
+    <view class="total-info">
+      <text class="total-label">合计：</text>
+      <text class="total-price">¥{{totalPrice}}</text>
+    </view>
+    <button
+      class="submit-btn"
+      bindtap="submitOrder"
+      disabled="{{submitting}}"
+      loading="{{submitting}}"
+    >
+      提交订单
+    </button>
+  </view>
+</view>

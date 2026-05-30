@@ -1,0 +1,183 @@
+.container {
+  padding: 0;
+}
+
+.tabs {
+  background: white;
+  white-space: nowrap;
+  padding: 0 20rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.tab-item {
+  display: inline-block;
+  padding: 24rpx 30rpx;
+  font-size: 28rpx;
+  color: #666;
+  position: relative;
+}
+
+.tab-item.active {
+  color: #ff6b35;
+  font-weight: bold;
+}
+
+.tab-item.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40rpx;
+  height: 4rpx;
+  background: #ff6b35;
+  border-radius: 2rpx;
+}
+
+.order-list {
+  padding: 20rpx;
+}
+
+.order-card {
+  margin-bottom: 20rpx;
+}
+
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.order-no {
+  font-size: 26rpx;
+  color: #666;
+}
+
+.order-status {
+  font-size: 26rpx;
+  font-weight: bold;
+}
+
+.status-0, .status-1 { color: #ff6b35; }
+.status-2 { color: #1890ff; }
+.status-3 { color: #52c41a; }
+.status-4 { color: #999; }
+.status-5 { color: #999; }
+
+.order-items {
+  padding: 20rpx 0;
+}
+
+.order-item {
+  display: flex;
+  align-items: center;
+  padding: 12rpx 0;
+}
+
+.item-image {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 8rpx;
+  background: #f0f0f0;
+  flex-shrink: 0;
+}
+
+.item-info {
+  flex: 1;
+  margin-left: 16rpx;
+}
+
+.item-name {
+  font-size: 28rpx;
+  color: #333;
+  display: block;
+  margin-bottom: 4rpx;
+}
+
+.item-spec {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.order-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 20rpx;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.order-total {
+  display: flex;
+  align-items: baseline;
+}
+
+.total-price {
+  font-size: 32rpx;
+  color: #ff6b35;
+  font-weight: bold;
+  margin-left: 8rpx;
+}
+
+.order-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 20rpx;
+  margin-top: 10rpx;
+}
+
+.action-btn {
+  padding: 12rpx 32rpx;
+  font-size: 26rpx;
+  border-radius: 40rpx;
+  margin-left: 20rpx;
+  min-height: auto;
+  line-height: 1.5;
+}
+
+.action-btn::after {
+  border: none;
+}
+
+.action-btn.cancel {
+  background: #f5f5f5;
+  color: #666;
+  border: 1rpx solid #ddd;
+}
+
+.action-btn.confirm {
+  background: #ff6b35;
+  color: white;
+  border: none;
+}
+
+.action-btn.again {
+  background: #ff6b35;
+  color: white;
+  border: none;
+}
+
+.empty {
+  text-align: center;
+  padding: 150rpx 0;
+  color: #999;
+}
+
+.empty text {
+  display: block;
+  font-size: 28rpx;
+  margin-bottom: 20rpx;
+}
+
+.empty text:first-child {
+  font-size: 100rpx;
+  margin-bottom: 30rpx;
+  opacity: 0.5;
+}
+
+.empty .btn-primary {
+  margin-top: 30rpx;
+  padding: 20rpx 60rpx;
+}

@@ -1,0 +1,62 @@
+<view class="container">
+  <scroll-view scroll-x="true" class="tabs">
+    <view wx:for="{{tabs}}" wx:key="id"
+          class="tab-item {{activeTab === item.id ? 'active' : ''}}"
+          bindtap="switchTab" data-id="{{item.id}}">
+      <text>{{item.name}}</text>
+    </view>
+  </scroll-view>
+
+  <view wx:if="{{orders.length > 0}}" class="order-list">
+    <view wx:for="{{orders}}" wx:key="id" class="order-card card" bindtap="viewOrderDetail" data-id="{{item.id}}">
+      <view class="order-header">
+        <text class="order-no">订单号：{{item.order_no}}</text>
+        <text class="order-status status-{{item.status}}">{{item.status_text || item.status_text}}</text>
+      </view>
+
+      <view class="order-items">
+        <view wx:for="{{item.items}}" wx:for-item="orderItem" wx:key="id" class="order-item">
+          <image class="item-image" src="{{orderItem.dish.image || '/images/placeholder.png'}}" mode="aspectFill"></image>
+          <view class="item-info">
+            <text class="item-name">{{orderItem.dish.name}}</text>
+            <text class="item-spec">¥{{orderItem.price}} × {{orderItem.quantity}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="order-footer">
+        <view class="order-time">
+          <text class="text-muted">{{item.created_at}}</text>
+        </view>
+        <view class="order-total">
+          <text class="text-muted">共{{item.items.length}}件 合计：</text>
+          <text class="total-price">¥{{item.total_amount}}</text>
+        </view>
+      </view>
+
+      <view class="order-actions" catchtap="">
+        <button wx:if="{{item.status === 0 || item.status === 1}}"
+                class="action-btn cancel"
+                catchtap="cancelOrder" data-id="{{item.id}}">
+          取消订单
+        </button>
+        <button wx:if="{{item.status === 3}}"
+                class="action-btn confirm"
+                catchtap="confirmOrder" data-id="{{item.id}}">
+          确认取餐
+        </button>
+        <button wx:if="{{item.status === 4 || item.status === 5}}"
+                class="action-btn again"
+                catchtap="goToIndex">
+          再来一单
+        </button>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{orders.length === 0}}" class="empty">
+    <text>📋</text>
+    <text>暂无订单</text>
+    <button class="btn-primary" bindtap="goToIndex">去点餐</button>
+  </view>
+</view>

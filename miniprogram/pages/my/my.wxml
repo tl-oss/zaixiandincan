@@ -1,0 +1,46 @@
+<view class="container">
+  <view class="user-header">
+    <view class="user-info">
+      <image class="avatar" src="{{userInfo.avatar || '/images/avatar.png'}}" mode="aspectFill"></image>
+      <view class="user-detail">
+        <text class="nickname">{{userInfo.nickname || '微信用户'}}</text>
+        <text class="user-id">ID: {{userInfo.id || '--'}}</text>
+      </view>
+      <text class="edit-btn" bindtap="editProfile">编辑</text>
+    </view>
+  </view>
+
+  <view class="card order-section">
+    <view class="section-header">
+      <text class="section-title">我的订单</text>
+      <text class="more-btn" bindtap="goToAllOrders">查看全部 ›</text>
+    </view>
+    <view class="order-stats">
+      <view wx:for="{{orderStats}}" wx:key="status"
+            class="stat-item"
+            bindtap="goToOrders" data-status="{{item.status}}">
+        <text class="stat-icon">{{item.icon}}</text>
+        <text class="stat-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card menu-section">
+    <view wx:for="{{menuList}}" wx:key="name"
+          class="menu-item"
+          bindtap="handleMenu" data-action="{{item.action}}" data-path="{{item.path}}">
+      <text class="menu-icon">{{item.icon}}</text>
+      <text class="menu-name">{{item.name}}</text>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+
+  <view wx:if="{{userInfo}}" class="logout-btn" bindtap="logout">
+    <text>退出登录</text>
+  </view>
+
+  <view class="footer">
+    <text class="version">在线点餐系统 v1.0</text>
+    <text class="copyright">© 2024 毕业设计项目</text>
+  </view>
+</view>
